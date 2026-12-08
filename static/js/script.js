@@ -231,6 +231,9 @@ document.addEventListener('DOMContentLoaded', () => {
         
         currentLayer = theme === 'dark' ? darkTiles : lightTiles;
         currentLayer.addTo(window.weatherMap);
+        currentLayer.getContainer().style.filter = theme === 'dark'
+            ? 'invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%)'
+            : '';
     };
     
     if (mapElement) {
@@ -245,12 +248,17 @@ document.addEventListener('DOMContentLoaded', () => {
             
             window.weatherMap = L.map('map', {
                 zoomControl: true,
-                attributionControl: false
+                attributionControl: true
             }).setView([lat, lon], 10);
             
-            // CartoDB tiles are beautiful and free for student projects
-            darkTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom: 20 });
-            lightTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 20 });
+            // OpenStreetMap's standard tiles work without an API key.
+            // Keep requests within the public tile service policy and show required attribution.
+            const osmOptions = {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+            };
+            darkTiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', osmOptions);
+            lightTiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', osmOptions);
             
             updateMapTiles(htmlEl.getAttribute('data-theme'));
             
