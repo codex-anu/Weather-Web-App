@@ -231,6 +231,9 @@ document.addEventListener('DOMContentLoaded', () => {
         
         currentLayer = theme === 'dark' ? darkTiles : lightTiles;
         currentLayer.addTo(window.weatherMap);
+        currentLayer.getContainer().style.filter = theme === 'dark'
+            ? 'invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%)'
+            : '';
     };
     
     if (mapElement) {
